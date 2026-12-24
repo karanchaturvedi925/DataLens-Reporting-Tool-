@@ -5,13 +5,7 @@ import os
 def load_data(path):
     return pd.read_csv(path)
 
-def check_quality(df):
-    print("Shape:", df.shape)
-    print("\nMissing values:\n", df.isnull().sum())
-    print("\nDuplicate rows:", df.duplicated().sum())
 
-def get_statistics(df):
-    print("\nStatistics:\n", df.describe())
 
 def make_plots(df, out_dir="output"):      
     os.makedirs(out_dir, exist_ok=True)
@@ -34,8 +28,6 @@ def make_boxplots(df, out_dir='output'):
 
 def run(path):
     df = load_data(path)
-    check_quality(df)
-    get_statistics(df)
     make_plots(df)
     make_boxplots(df)
 
