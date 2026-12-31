@@ -2,9 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
-def load_data(path):
+def lod_data(path):
     return pd.read_csv(path)
-
 
 
 def make_plots(df, out_dir="output"):      
@@ -27,7 +26,7 @@ def make_boxplots(df, out_dir='output'):
 
 
 def run(path):
-    df = load_data(path)
+    df = lod_data(path)
     make_plots(df)
     make_boxplots(df)
 
