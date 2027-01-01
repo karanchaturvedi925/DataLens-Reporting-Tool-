@@ -3,12 +3,29 @@ import pandas as pd
 def load_data(path):
     return pd.read_csv(path)
 
-def check_quality(df):
-    print("Shape:", df.shape)
-    print("\nDuplicate rows:", df.duplicated().sum())
+def overview(df):
+    return pd.DataFrame({
+        "Value":{
+        "Row" : df.shape[0],
+        "Column" : df.shape[1],
+        "Duplicate Rows" : df.duplicated().sum()
+    }
+    })
 
 def get_statistics(df):
     return df.describe()
+
+def categorical_summary(df):
+    result = {}
+
+    for col in df.select_dtypes(include= "object").columns:
+        top_value = df[col].value_counts().index[0]
+        top_count = df[col].value_counts().iloc[0]
+
+        result[col] = {"Top value": top_value, "Top_count": top_count}
+
+    return pd.DataFrame(result).T
+
 
 def column_info(df):
     return pd.DataFrame({
@@ -44,8 +61,9 @@ def find_outlier(df):
 
 def wrun(path):
     df = load_data(path)
-    check_quality(df)
+    print(overview(df))
     print(get_statistics(df))
+    print(categorical_summary(df))
     print(column_info(df))
     print(missing_values(df))
     print(find_outlier(df))
