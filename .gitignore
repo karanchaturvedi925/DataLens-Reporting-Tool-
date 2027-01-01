@@ -2,4 +2,4 @@ __pycache__/
 output/
 graphs/
 .DS_Store
-*.csv
+*.csvp.ipynb
